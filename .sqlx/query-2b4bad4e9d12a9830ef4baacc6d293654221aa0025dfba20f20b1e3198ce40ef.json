@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with role as (\n  insert into roles (name, seniority) values ($1, $2) returning id, name, seniority\n), audit as (\n  insert into admin_audit (user_id, tenant_id, action, target) select $3::bigint, $4::bigint, 'role.create', name from role\n)\nselect id, name, seniority from role\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "seniority",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2b4bad4e9d12a9830ef4baacc6d293654221aa0025dfba20f20b1e3198ce40ef"
+}
