@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from template_themes where tenant_id = $1 and id = $2 returning id, name, accent_color, header_html, footer_html\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "accent_color",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "header_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "footer_html",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c59813bbe8f0fe43e573ac5622246769afc3080ce3b70a702363766afe300c75"
+}
