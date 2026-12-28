@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- Extras and removals go with the link, so re-assigning starts from the role alone.\nwith off as (\n    update user_roles set active = false where id = $1\n    returning id, user_id, role_id, tenant_id, department_id, designation_id, scope, active\n), cleared as (\n    delete from user_role_permissions where user_role_id in (select id from off)\n)\nselect id as \"id!\", user_id as \"user_id!\", role_id as \"role_id!\", tenant_id as \"tenant_id!\",\n       department_id, designation_id, scope as \"scope!\", active as \"active!\" from off\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "role_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "tenant_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "department_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "designation_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "scope!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "671907b57134f945a2108cc40fe99d1062aa914f3ffe43b7236ecf8c9e562880"
+}
