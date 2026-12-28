@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into free_claims (tenant_id, user_id, plan_id) values ($1, $2, $3)\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "67c2938fc2d978f3c15f833a4f00880b8dc05e5c80b7b7e8c30746c1872cef43"
+}
