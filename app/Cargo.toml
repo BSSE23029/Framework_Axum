@@ -1,0 +1,13 @@
+[package]
+name = "fw-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fw-core = { path = "../framework/core" }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+sqlx = { workspace = true }
+validator = { workspace = true }
+fw-server = { path = "../framework/server" }
