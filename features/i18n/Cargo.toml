@@ -1,0 +1,12 @@
+[package]
+name = "fw-i18n"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fw-core = { path = "../../framework/core" }
+axum = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+validator = { workspace = true }

@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with wanted (entity, key, text) as (\n  select 'roles', id::text, name from roles\n  union all select 'permissions', id::text, name from permissions\n  union all select distinct 'permission_groups', group_name, group_name from permissions\n  union all select 'departments', id::text, name from departments where tenant_id = $1\n  union all select 'designations', id::text, name from designations where tenant_id = $1\n  union all select 'enum:' || t.typname, e.enumlabel, e.enumlabel from pg_type t join pg_enum e on e.enumtypid = t.oid\n)\nselect entity as \"entity!\", key as \"key!\", text as \"text!\", count(*) over () as \"total!\"\nfrom wanted w\nwhere not exists (select 1 from translations t where t.tenant_id = $1 and t.entity = w.entity and t.key = w.key and t.field = 'name' and t.language = $2)\norder by entity, key\nlimit $3\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "entity!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "text!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "total!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "ff89e47dfce463421c62d0036ec90d16e02b580d6906180da88733496e9dcde8"
+}
