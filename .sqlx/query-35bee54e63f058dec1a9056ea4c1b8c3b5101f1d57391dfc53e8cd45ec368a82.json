@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select customer_ref from gateway_customers where tenant_id = $1 and user_id = $2 and gateway = 'stripe'\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "customer_ref",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "35bee54e63f058dec1a9056ea4c1b8c3b5101f1d57391dfc53e8cd45ec368a82"
+}
