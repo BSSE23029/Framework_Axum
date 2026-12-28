@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select\n  (select count(*) from tenants) as \"tenants!\",\n  (select count(*) from users) as \"users!\",\n  (select count(*) from users where active) as \"active_users!\",\n  (select count(*) from roles) as \"roles!\",\n  (select count(*) from permissions) as \"permissions!\",\n  (select count(*) from sessions where revoked_at is null and expires_at > now()) as \"live_sessions!\"\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tenants!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "users!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "active_users!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "roles!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "permissions!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "live_sessions!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "e4e945de8bf15d25668f25e9b9629382e153a458734274ba72fbcb6236d223da"
+}
