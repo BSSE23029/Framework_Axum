@@ -1,0 +1,31 @@
+[package]
+name = "fw-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fw-core = { path = "../core" }
+fw-macros = { path = "../macros" }
+axum = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+chrono = { workspace = true }
+validator = { workspace = true }
+tracing-subscriber = { workspace = true }
+fw-otp = { path = "../../features/otp" }
+fw-social-login = { path = "../../features/social-login" }
+fw-files = { path = "../../features/files" }
+fw-mail = { path = "../../features/mail" }
+fw-templates = { path = "../../features/templates" }
+fw-notify = { path = "../../features/notify" }
+fw-payments = { path = "../../features/payments" }
+fw-i18n = { path = "../../features/i18n" }
+fw-console = { path = "../../features/console" }
+fw-backup = { path = "../../tools/backup" }
+fw-jobs = { path = "../../features/jobs" }
+fw-sockets = { path = "../../features/sockets" }
+fw-crypto = { path = "../crypto" }
+fw-compat-node = { path = "../../compat/node" }
+tracing = { workspace = true }
