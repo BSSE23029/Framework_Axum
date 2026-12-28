@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select distinct on (a.item->>'label') a.item->>'label' as \"label!\", coalesce(a.item->'value', 'null') as \"value!\"\nfrom user_roles ur\njoin roles r on r.id = ur.role_id\nleft join departments dp on dp.id = ur.department_id\nleft join designations ds on ds.id = ur.designation_id\ncross join lateral (\n    select 1 as rank, item from jsonb_array_elements(ds.attributes) item\n    union all select 2, item from jsonb_array_elements(dp.attributes) item\n    union all select 3, item from jsonb_array_elements(r.attributes) item\n) a\nwhere ur.id = $1\norder by a.item->>'label', a.rank\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "label!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "value!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "7e9376e43b0776a3d952ff36c0fd6aed8f8d97797a7e24396b9f7b79d9832563"
+}
