@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with mine as (\n    select ur.id, ur.role_id, ur.tenant_id, r.name as role_name from user_roles ur join roles r on r.id = ur.role_id\n    where ur.user_id = $1 and ur.active\n), held as (\n    -- Role permissions less those taken from the assignment, plus those added to it (as the gate reads them).\n    select mine.id, p.name from mine join role_permissions rp on rp.role_id = mine.role_id\n    join permissions p on p.id = rp.permission_id\n    where not exists (select 1 from user_role_permissions o\n        where o.user_role_id = mine.id and o.permission_id = p.id and not o.allowed)\n    union\n    select mine.id, p.name from mine join user_role_permissions o on o.user_role_id = mine.id and o.allowed\n    join permissions p on p.id = o.permission_id\n), named as (\n    select id, name from held\n    union\n    -- The Node client shows its menus by these names; `admin` covers them here.\n    select held.id, verb || '_' || t from held\n    cross join unnest(array['view', 'add', 'update', 'delete']) as verb\n    cross join unnest(array['users', 'roles', 'permissions', 'permission_groups', 'departments', 'designations']) as t\n    where held.name = 'admin'\n)\nselect json_build_object(\n    'user', json_build_object('user_id', u.id, 'email', u.email, 'first_name', split_part(u.full_name, ' ', 1),\n        'last_name', trim(substr(u.full_name, length(split_part(u.full_name, ' ', 1)) + 1)),\n        'phone_no', u.phone, 'user_image', null),\n    'user_roles_designations_departments', coalesce((\n        select json_agg(json_build_object('user_role_designation_department_id', mine.id, 'role_name', mine.role_name,\n            'designation_name', '', 'department_name', t.name) order by mine.id)\n        from mine join tenants t on t.id = mine.tenant_id), '[]'),\n    'user_devices', coalesce((select json_agg(json_build_object('user_device_id', d.id, 'device_identifier', d.device_uid,\n        'device_name', d.platform, 'os_version', '', 'updated_at', d.created_at))\n        from devices d where d.user_id = u.id), '[]'),\n    'user_permissions', coalesce((select json_object_agg(x.id, x.names) from (\n        select id, json_agg(name) as names from named group by id) x), '{}')\n) as \"profile!\"\nfrom users u where u.id = $1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "profile!",
+        "type_info": "Json"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ea62b3e70439adc5fcadcfbec86a1944ea56a37c7808dc09169dbd8b253b4279"
+}
