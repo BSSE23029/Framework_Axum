@@ -1,0 +1,13 @@
+[package]
+name = "fw-sockets"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+fw-core = { path = "../../framework/core" }
+async-trait = { workspace = true }
+axum = { workspace = true }
+serde_json = { workspace = true }
+socketioxide = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
