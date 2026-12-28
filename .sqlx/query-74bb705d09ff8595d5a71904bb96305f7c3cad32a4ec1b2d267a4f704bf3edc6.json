@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into signup_codes (email, device_uid, code_hash, expires_at)\nselect $1::text, $2::text, $3::text, now() + interval '5 minutes'\nwhere not exists (select 1 from users where email = $1)\n  and not exists (select 1 from signup_codes where email = $1 and created_at > now() - interval '60 seconds')\n  and (select count(*) from signup_codes\n       where email = $1 and used_at is null and created_at > now() - interval '1 hour') < 3\nreturning id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "74bb705d09ff8595d5a71904bb96305f7c3cad32a4ec1b2d267a4f704bf3edc6"
+}
