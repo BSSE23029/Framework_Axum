@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update gateway_subscriptions set ended = true where gateway = 'stripe' and gateway_ref = $1\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "644de242873e5746bd5d04040feb0eeebaf58d174ae20a717088467eb2fc5ca5"
+}

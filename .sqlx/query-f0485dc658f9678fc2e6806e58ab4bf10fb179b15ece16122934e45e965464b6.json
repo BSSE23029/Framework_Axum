@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select tenant_id, user_id, plan_id from gateway_subscriptions where gateway = 'stripe' and gateway_ref = $1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tenant_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "plan_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f0485dc658f9678fc2e6806e58ab4bf10fb179b15ece16122934e45e965464b6"
+}
