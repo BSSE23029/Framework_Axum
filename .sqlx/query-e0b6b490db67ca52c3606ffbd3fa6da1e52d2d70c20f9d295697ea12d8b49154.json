@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with tenant as (\n    insert into tenants (name, parent_id, database_url) values ($1, $2, $3) returning id, name, parent_id\n), owner as (\n    insert into user_roles (user_id, role_id, tenant_id)\n    select $4::bigint, r.id, t.id from tenant t, roles r where r.name = 'admin'\n)\nselect id as \"id!\", name as \"name!\", parent_id from tenant\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "e0b6b490db67ca52c3606ffbd3fa6da1e52d2d70c20f9d295697ea12d8b49154"
+}
