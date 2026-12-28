@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update attachments set status = $3, size_bytes = $4, uploaded_at = now() where tenant_id = $2 and id = $1\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d22508a4c2b7a984c2b887f751c54ceb95d81204302dd7f974edec286a35c58a"
+}
