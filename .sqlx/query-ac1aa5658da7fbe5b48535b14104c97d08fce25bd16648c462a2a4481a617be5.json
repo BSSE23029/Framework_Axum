@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- The asked language, else English.\nselect body from messages where code = $1 and language in ($2, 'en') order by language = $2 desc, priority desc limit 1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "body",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ac1aa5658da7fbe5b48535b14104c97d08fce25bd16648c462a2a4481a617be5"
+}

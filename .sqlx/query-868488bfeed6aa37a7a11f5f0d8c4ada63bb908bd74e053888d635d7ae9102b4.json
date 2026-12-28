@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with recursive below as (\n    select id from designations where senior_id = $6\n    union\n    select d.id from designations d join below b on d.senior_id = b.id\n)\nselect distinct ur.user_id as \"user_id!\" from user_roles ur\nwhere ur.user_id = $1 or (ur.active and case $4::text\n    when 'own' then false\n    when 'department' then ur.tenant_id = $3 and ur.department_id = $5\n    when 'team' then ur.tenant_id = $3 and ur.designation_id in (select id from below)\n    when 'seniority' then ur.tenant_id = $3 and $7 < (\n        select min(ro.seniority) from user_roles o join roles ro on ro.id = o.role_id\n        where o.user_id = ur.user_id and o.tenant_id = $3 and o.active)\n    when 'tenant' then ur.tenant_id = $3\n    when 'tree' then ur.tenant_id = any($2)\n    else false\nend)\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "868488bfeed6aa37a7a11f5f0d8c4ada63bb908bd74e053888d635d7ae9102b4"
+}
