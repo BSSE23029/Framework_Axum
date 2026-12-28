@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id as \"value!\", coalesce(nullif(full_name, ''), email) as \"label!\" from users\nwhere active and exists (select 1 from user_roles ur where ur.user_id = users.id and ur.tenant_id = $1)\norder by 2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "label!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "5c1cad9aa183ffd070a5e2807d02b1521207272d083c8e8458f2800bbcbe69f9"
+}
