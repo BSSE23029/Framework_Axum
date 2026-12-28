@@ -1,0 +1,44 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update template_variables set name = $3, type = $4, test_value = $5 where tenant_id = $1 and id = $2 returning id, name, type as kind, test_value\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "test_value",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "722b5630486b584fc84a734f129ba41d1800cec05e8423f5d4ea222b2a569694"
+}
