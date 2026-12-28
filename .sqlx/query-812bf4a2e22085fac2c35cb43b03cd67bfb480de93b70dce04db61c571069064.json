@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select r.id, r.attachment_id, a.file_name, a.content_type, a.size_bytes, r.created_at, null::text as url\nfrom record_attachments r join attachments a on a.id = r.attachment_id and a.tenant_id = r.tenant_id\nwhere r.tenant_id = $1 and r.record_table = $2 and r.record_id = $3 order by r.id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "attachment_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "file_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "content_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "url",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "812bf4a2e22085fac2c35cb43b03cd67bfb480de93b70dce04db61c571069064"
+}
