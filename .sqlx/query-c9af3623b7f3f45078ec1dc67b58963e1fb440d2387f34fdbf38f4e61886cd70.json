@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with d as (\n    insert into devices (user_id, device_uid, platform) values ($1, $2, $3)\n    on conflict (user_id, device_uid) do update set platform = excluded.platform\n    returning id\n)\ninsert into sessions (id, user_id, device_id, refresh_hash, expires_at)\nselect $4, $1, d.id, $5, now() + interval '30 days' from d\nreturning id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c9af3623b7f3f45078ec1dc67b58963e1fb440d2387f34fdbf38f4e61886cd70"
+}
