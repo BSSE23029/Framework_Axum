@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, name, price_cents, currency, duration_days, credits, grants\nfrom payment_plans where tenant_id = $1 and active order by price_cents\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "currency",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_days",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "credits",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "grants",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f3b052f7de6609a7a3fcc6dc8a3e6836e67d3c92b35307e3e95d0e2966135ed4"
+}
