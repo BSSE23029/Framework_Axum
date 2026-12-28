@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select exists (\n    select 1 from permission_grants\n    where tenant_id = $1 and user_id = $2 and permission = $3 and expires_at > now()\n) as \"active!\"\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "active!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5496b7c4c299a4fa6220b1d9623579dd45f02429ad34111ab74a54a4c360f6bd"
+}
