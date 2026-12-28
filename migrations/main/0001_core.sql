@@ -1,0 +1,16 @@
+create table tenants (id bigint generated always as identity primary key, name text not null unique, database_url text, parent_id bigint references tenants, created_at timestamptz not null default now());
+create table users (id bigint generated always as identity primary key, email text not null unique, phone text, full_name text not null default '', password_hash text, language text not null default 'en', active boolean not null default true, created_at timestamptz not null default now());
+create table devices (id bigint generated always as identity primary key, user_id bigint not null references users, device_uid text not null, platform text not null default 'unknown', push_token text, created_at timestamptz not null default now(), unique (user_id, device_uid));
+create table sessions (id uuid primary key, user_id bigint not null references users, device_id bigint not null references devices, refresh_hash text not null, expires_at timestamptz not null, revoked_at timestamptz, needs_refresh boolean not null default false, created_at timestamptz not null default now());
+create table roles (id bigint generated always as identity primary key, name text not null unique, seniority int not null default 100);
+create table permissions (id bigint generated always as identity primary key, name text not null unique, group_name text not null default 'general');
+create table role_permissions (role_id bigint not null references roles on delete cascade, permission_id bigint not null references permissions on delete cascade, primary key (role_id, permission_id));
+create table user_roles (id bigint generated always as identity primary key, user_id bigint not null references users, role_id bigint not null references roles, tenant_id bigint not null references tenants, scope text not null default 'tenant', active boolean not null default true, unique (user_id, role_id, tenant_id));
+create table user_activity (id bigint generated always as identity primary key, user_id bigint not null references users, endpoint text not null, allowed boolean not null, created_at timestamptz not null default now());
+create table messages (code text not null, language text not null default 'en', body text not null, priority int not null default 0, primary key (code, language));
+create table items (id bigint generated always as identity primary key, tenant_id bigint not null references tenants, name text not null, description text not null default '', price_cents bigint not null default 0, active boolean not null default true, created_at timestamptz not null default now());
+insert into tenants (name) values ('default');
+insert into roles (name, seniority) values ('admin', 1), ('member', 100);
+insert into permissions (name) values ('items.read'), ('items.write'), ('admin');
+insert into role_permissions select r.id, p.id from roles r, permissions p where r.name='admin';
+insert into role_permissions select r.id, p.id from roles r, permissions p where r.name='member' and p.name='items.read';
