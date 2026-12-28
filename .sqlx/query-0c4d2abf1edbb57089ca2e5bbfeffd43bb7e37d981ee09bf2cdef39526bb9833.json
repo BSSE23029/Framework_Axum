@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select user_id, role_id from user_roles where id = $1 and tenant_id = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "role_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "0c4d2abf1edbb57089ca2e5bbfeffd43bb7e37d981ee09bf2cdef39526bb9833"
+}
