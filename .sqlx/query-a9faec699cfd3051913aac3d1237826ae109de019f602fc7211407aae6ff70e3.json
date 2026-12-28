@@ -1,0 +1,108 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into email_templates (tenant_id, name, description, channel_id, theme_id, subject, body_html, body_text, sender_name) values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id, name, description, channel_id, theme_id, subject, body_html, body_text, sender_name, published_subject, published_html, published_text, published_at, updated_at\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "channel_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "theme_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "subject",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "body_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "body_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "sender_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "published_subject",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "published_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "published_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "published_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "a9faec699cfd3051913aac3d1237826ae109de019f602fc7211407aae6ff70e3"
+}

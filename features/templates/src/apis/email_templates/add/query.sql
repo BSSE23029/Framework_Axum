@@ -1,0 +1,1 @@
+insert into email_templates (tenant_id, name, description, channel_id, theme_id, subject, body_html, body_text, sender_name) values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id, name, description, channel_id, theme_id, subject, body_html, body_text, sender_name, published_subject, published_html, published_text, published_at, updated_at
