@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with msg as (\n  insert into messages (code, language, body, priority) values ($1, $2, $3, $4)\n  on conflict (code, language) do update set body = excluded.body, priority = excluded.priority\n  returning code, language, body, priority\n), audit as (\n  insert into admin_audit (user_id, tenant_id, action, target) select $5::bigint, $6::bigint, 'message.upsert', code || ':' || language from msg\n)\nselect code, language, body, priority from msg\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "language",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "body",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "priority",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4cf6eecc4dd669eb4daf2766857a0d24c47257fba7eba03b3734bbdc0bc2380d"
+}
