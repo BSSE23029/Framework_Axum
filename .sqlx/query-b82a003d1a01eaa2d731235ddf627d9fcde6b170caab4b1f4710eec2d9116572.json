@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select exists (\n  select 1 from backup_runs\n  where target = 'main' and status = 'ok' and created_at > now() - make_interval(hours => $1)\n) as \"recent!\"\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "recent!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b82a003d1a01eaa2d731235ddf627d9fcde6b170caab4b1f4710eec2d9116572"
+}
