@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update transactions set status = $3, updated_at = now() where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3475ea5e82964ce1dc457d3e230d7f780ef476b2ff82e4792da35f36239ea4fd"
+}
