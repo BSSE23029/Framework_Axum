@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with granted as (\n  insert into role_permissions (role_id, permission_id) values ($1, $2)\n  on conflict (role_id, permission_id) do update set role_id = excluded.role_id\n  returning role_id, permission_id\n), audit as (\n  insert into admin_audit (user_id, tenant_id, action, target)\n  select $3::bigint, $4::bigint, 'role.grant', role_id::text || ':' || permission_id::text from granted\n), stale as (\n  update sessions set needs_refresh = true\n  where revoked_at is null and user_id in (select user_id from user_roles where role_id = $1 and active)\n)\nselect role_id, permission_id from granted\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "role_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "permission_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "d70bf42e589fcdc981748654898ea395cb74683f8b17fffe221b27ea0fcfce57"
+}
