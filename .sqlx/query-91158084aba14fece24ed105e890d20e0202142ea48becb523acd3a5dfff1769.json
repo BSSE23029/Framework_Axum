@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into role_permissions (role_id, permission_id)\nselect $1, id from permissions where id = any($2)\non conflict do nothing\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "91158084aba14fece24ed105e890d20e0202142ea48becb523acd3a5dfff1769"
+}
