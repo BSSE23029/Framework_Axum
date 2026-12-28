@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set next_plan_id = $3 where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "68b9a6d68f799de184e15e3845998626fe547d87fcde131759d9e0b30b6f5481"
+}

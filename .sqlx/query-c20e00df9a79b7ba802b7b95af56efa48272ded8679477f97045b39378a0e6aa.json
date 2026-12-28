@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.plan_id, s.gateway, s.gateway_subscription_id, s.expires_at, s.auto_renew, p.price_cents, p.currency\nfrom subscriptions s join payment_plans p on p.id = s.plan_id and p.tenant_id = s.tenant_id\nwhere s.tenant_id = $1 and s.user_id = $2 and s.id = $3 and s.status = 'active'\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "plan_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "gateway",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "gateway_subscription_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "auto_renew",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "currency",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c20e00df9a79b7ba802b7b95af56efa48272ded8679477f97045b39378a0e6aa"
+}
