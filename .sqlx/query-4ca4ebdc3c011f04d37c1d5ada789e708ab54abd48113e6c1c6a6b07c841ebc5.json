@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from departments where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4ca4ebdc3c011f04d37c1d5ada789e708ab54abd48113e6c1c6a6b07c841ebc5"
+}
