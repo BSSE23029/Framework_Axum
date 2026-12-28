@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- One statement: count the failure, or spend the code and create the account.\nwith latest as (\n    select id, code_hash = $3 as matches from signup_codes\n    where email = $1 and device_uid = $2 and used_at is null and expires_at > now() and failures < 5\n    order by id desc limit 1 for update\n), failed as (\n    update signup_codes set failures = failures + 1 where id in (select id from latest where not matches)\n), spent as (\n    update signup_codes set used_at = now() where id in (select id from latest where matches) returning id\n), u as (\n    insert into users (email, full_name, password_hash) select $1, $4, $5 from spent returning id\n), granted as (\n    insert into user_roles (user_id, role_id, tenant_id)\n    select u.id, r.id, t.id from u, roles r, tenants t where r.name = 'member' and t.name = 'default'\n)\nselect (select id from u) as user_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7e057e340da8fd973c01769f720ccbb44b9124336eee8211cdbdba5fca98c14f"
+}
