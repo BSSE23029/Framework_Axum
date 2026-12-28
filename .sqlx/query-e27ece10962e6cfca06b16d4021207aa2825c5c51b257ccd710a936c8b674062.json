@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select t.typname::text as \"name!\", array_agg(e.enumlabel::text order by e.enumsortorder) as \"labels!: Vec<String>\"\nfrom pg_type t join pg_enum e on e.enumtypid = t.oid\ngroup by t.typname order by t.typname\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "labels!: Vec<String>",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e27ece10962e6cfca06b16d4021207aa2825c5c51b257ccd710a936c8b674062"
+}
