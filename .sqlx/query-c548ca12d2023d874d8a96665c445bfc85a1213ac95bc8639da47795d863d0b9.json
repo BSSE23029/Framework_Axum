@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, user_id, role_id, tenant_id, department_id, designation_id, scope, active\nfrom user_roles where user_id = $1 and tenant_id = $2 order by id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "role_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "tenant_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "department_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "designation_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "c548ca12d2023d874d8a96665c445bfc85a1213ac95bc8639da47795d863d0b9"
+}

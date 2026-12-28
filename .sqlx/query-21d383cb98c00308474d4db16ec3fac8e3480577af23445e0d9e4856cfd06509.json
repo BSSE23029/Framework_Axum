@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with cleared as (update devices set push_token = null where user_id = $1)\nupdate sessions set revoked_at = now() where user_id = $1 and revoked_at is null\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "21d383cb98c00308474d4db16ec3fac8e3480577af23445e0d9e4856cfd06509"
+}

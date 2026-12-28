@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from role_permissions where role_id = $1 and permission_id <> all($2)\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f23f3d381250b816d8200a087da65cc9f9dcee78d3bb2d837c997bd03653510e"
+}

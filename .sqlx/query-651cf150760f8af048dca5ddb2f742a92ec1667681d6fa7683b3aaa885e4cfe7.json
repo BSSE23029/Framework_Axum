@@ -1,0 +1,69 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into user_roles (user_id, role_id, tenant_id, department_id, designation_id, scope)\nselect $1::bigint, $2::bigint, $3::bigint, $4::bigint, $5::bigint, coalesce($6::text, 'tenant')\nwhere ($4::bigint is null or exists (select 1 from departments where id = $4 and tenant_id = $3))\n  and ($5::bigint is null or exists (select 1 from designations where id = $5 and tenant_id = $3))\non conflict (user_id, role_id, tenant_id) do update set\n    active = true,\n    department_id = coalesce($4, user_roles.department_id),\n    designation_id = coalesce($5, user_roles.designation_id),\n    scope = coalesce($6, user_roles.scope)\nreturning id, user_id, role_id, tenant_id, department_id, designation_id, scope, active\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "role_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "tenant_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "department_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "designation_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "651cf150760f8af048dca5ddb2f742a92ec1667681d6fa7683b3aaa885e4cfe7"
+}

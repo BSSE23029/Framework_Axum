@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select u.id, u.email, u.active,\n  (select coalesce(array_agg(r.name order by r.name), array[]::text[])\n     from user_roles ur join roles r on r.id = ur.role_id\n     where ur.user_id = u.id and ur.tenant_id = $2 and ur.active) as \"roles!: Vec<String>\",\n  (select count(*) from user_activity a where a.user_id = u.id and a.tenant_id = $2 and a.created_at > now() - interval '24 hours') as \"activity_24h!\",\n  (select count(*) from devices d where d.user_id = u.id) as \"devices!\"\nfrom users u where u.id = $1\n  and exists (select 1 from user_roles m where m.user_id = u.id and m.tenant_id = $2)\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "roles!: Vec<String>",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 4,
+        "name": "activity_24h!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "devices!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "e09254ff73742c8e6fb6402d422fae8e28c16dcddd57f5885175ff4b8feaaa57"
+}

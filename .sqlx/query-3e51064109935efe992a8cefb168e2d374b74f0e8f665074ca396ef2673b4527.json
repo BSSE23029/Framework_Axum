@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.id, s.device_id, d.device_uid, d.platform, s.created_at, s.id = $2 as \"current!\"\nfrom sessions s join devices d on d.id = s.device_id\nwhere s.user_id = $1 and s.revoked_at is null and s.expires_at > now()\norder by s.created_at desc\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "device_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "device_uid",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "platform",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "current!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "3e51064109935efe992a8cefb168e2d374b74f0e8f665074ca396ef2673b4527"
+}

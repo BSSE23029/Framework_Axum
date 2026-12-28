@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select d.id as \"value!\", coalesce(t.body, d.name) as \"label!\" from designations d\nleft join translations t on t.tenant_id = $1 and t.entity = 'designations' and t.key = d.id::text and t.field = 'name' and t.language = $2\nwhere d.tenant_id = $1\norder by 2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "label!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "fa187c9575512a48f1099eb36e2fba669dc2ff7fc8089d6d488ccbd8848ca167"
+}

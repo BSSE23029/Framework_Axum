@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select password_hash from users where id = $1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "password_hash",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "fca4bf0279e87ab3d59eebaa050abd83e8cda783602b71a8c42b98ff37b6383d"
+}

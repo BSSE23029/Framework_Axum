@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with recursive above as (\n    select id, parent_id from tenants where id = $3\n    union\n    select t.id, t.parent_id from tenants t join above a on t.id = a.parent_id\n)\nupdate tenants set name = $2, parent_id = $3\nwhere id = $1 and (name <> 'default' or name = $2) and not exists (select 1 from above where id = $1)\nreturning id, name, parent_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "parent_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "61dfe25c9f799049483d0d78fce8d5d9b4d2187a5fb0aac3da6adf7a86be4c33"
+}

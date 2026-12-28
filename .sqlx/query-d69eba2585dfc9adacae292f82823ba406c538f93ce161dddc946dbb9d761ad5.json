@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select exists (select 1 from users where id = $1) as \"exists!\",\n       exists (select 1 from user_roles where user_id = $1 and tenant_id = $2) as \"member!\",\n       coalesce((select min(r.seniority) from user_roles ur join roles r on r.id = ur.role_id\n                 where ur.user_id = $1 and ur.tenant_id = $2), 2147483647) as \"seniority!\",\n       exists (select 1 from user_roles where user_id = $1 and tenant_id <> $2 and active) as \"elsewhere!\",\n       exists (select 1 from user_roles ur join role_permissions rp on rp.role_id = ur.role_id\n               join permissions p on p.id = rp.permission_id\n               where ur.user_id = $1 and ur.active and p.name like 'platform.%') as \"platform!\"\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "member!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "seniority!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "elsewhere!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "platform!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "d69eba2585dfc9adacae292f82823ba406c538f93ce161dddc946dbb9d761ad5"
+}

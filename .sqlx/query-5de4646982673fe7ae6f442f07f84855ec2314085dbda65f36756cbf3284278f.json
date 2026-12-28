@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- The platform role keeps its own right, or nobody could give it back.\ndelete from role_permissions\nwhere role_id = $1 and permission_id = $2 and not exists (\n    select 1 from roles r, permissions p\n    where r.id = $1 and p.id = $2 and r.name = 'platform_admin' and p.name = 'platform.admin')\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5de4646982673fe7ae6f442f07f84855ec2314085dbda65f36756cbf3284278f"
+}
