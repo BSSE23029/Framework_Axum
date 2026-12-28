@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select exists (select 1 from sessions s join trusted_devices t on t.device_id = s.device_id where s.id = $1) as \"trusted!\"\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "trusted!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "17f60c61f2a0829148c9e60822d763154fa1cb4dbc905ff187f7d03c633c5b5c"
+}
