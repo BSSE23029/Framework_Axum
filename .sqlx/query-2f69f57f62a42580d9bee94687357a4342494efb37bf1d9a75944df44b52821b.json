@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select table_name::text as \"table_name!\", column_name::text as \"column_name!\", data_type::text as \"data_type!\", is_nullable::text as \"is_nullable!\"\nfrom information_schema.columns\nwhere table_schema = 'public'\norder by table_name, ordinal_position\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "table_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "column_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "data_type!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "is_nullable!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "2f69f57f62a42580d9bee94687357a4342494efb37bf1d9a75944df44b52821b"
+}
