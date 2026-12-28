@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select count(*) as \"n!\" from devices d where d.user_id = $1 and d.created_at > now() - interval '1 day' and not exists (select 1 from trusted_devices t where t.device_id = d.id)\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "95d55ffae40bade077059eb2ee3194bf80d5a5e044af95be518e805508ab95dc"
+}
