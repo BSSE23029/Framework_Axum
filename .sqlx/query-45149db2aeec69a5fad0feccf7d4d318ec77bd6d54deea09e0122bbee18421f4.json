@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select i.user_id, u.active from social_identities i join users u on u.id = i.user_id where i.provider = $1 and i.subject = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "45149db2aeec69a5fad0feccf7d4d318ec77bd6d54deea09e0122bbee18421f4"
+}
