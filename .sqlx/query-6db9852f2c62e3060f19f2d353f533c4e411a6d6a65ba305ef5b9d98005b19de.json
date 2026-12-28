@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into gateway_subscriptions (tenant_id, user_id, plan_id, gateway) values ($1, $2, $3, 'stripe')\non conflict (tenant_id, user_id, plan_id, gateway) where not ended do update set ended = false\nreturning id, gateway_ref\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "gateway_ref",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "6db9852f2c62e3060f19f2d353f533c4e411a6d6a65ba305ef5b9d98005b19de"
+}

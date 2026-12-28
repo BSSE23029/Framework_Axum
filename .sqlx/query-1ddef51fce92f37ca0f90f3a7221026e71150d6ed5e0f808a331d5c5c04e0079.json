@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select stripe_price_id as \"price!\" from payment_plans\nwhere tenant_id = $1 and id = $2 and active and recurring is not null and stripe_price_id is not null\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "price!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "1ddef51fce92f37ca0f90f3a7221026e71150d6ed5e0f808a331d5c5c04e0079"
+}
