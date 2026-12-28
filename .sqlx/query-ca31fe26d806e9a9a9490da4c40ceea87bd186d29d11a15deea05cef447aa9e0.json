@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with shared as (\n    select not $3::bool and exists (\n        select 1 from user_roles where user_id = $1 and tenant_id <> $2 and active) as yes\n), account as (\n    update users set active = false from shared where users.id = $1 and not shared.yes\n), links as (\n    update user_roles set active = false from shared\n    where user_id = $1 and tenant_id = $2 and shared.yes\n    returning user_roles.id\n), cleared as (\n    delete from user_role_permissions where user_role_id in (select id from links)\n)\nselect not yes as \"account!\" from shared\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "account!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ca31fe26d806e9a9a9490da4c40ceea87bd186d29d11a15deea05cef447aa9e0"
+}
