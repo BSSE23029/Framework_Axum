@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with u as (\n    insert into users (email, full_name) values (lower($1), $2) returning id\n), granted as (\n    insert into user_roles (user_id, role_id, tenant_id)\n    select u.id, r.id, t.id from u, roles r, tenants t where r.name = 'member' and t.name = 'default'\n)\nselect id as \"id!\" from u\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "3bbcd64ba064dd301258b7a628c37e0ca95bef2caa4eff9da1584147ee2f68bc"
+}
