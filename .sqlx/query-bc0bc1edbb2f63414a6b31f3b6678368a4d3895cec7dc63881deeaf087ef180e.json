@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update items set description = $3 where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bc0bc1edbb2f63414a6b31f3b6678368a4d3895cec7dc63881deeaf087ef180e"
+}
