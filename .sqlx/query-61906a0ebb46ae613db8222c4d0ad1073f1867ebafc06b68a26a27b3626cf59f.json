@@ -1,0 +1,67 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into payment_plans\n    (tenant_id, name, price_cents, currency, duration_days, credits, grants, apple_product_id, recurring, services)\nvalues ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)\nreturning id, name, price_cents, currency, duration_days, credits, grants\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "currency",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_days",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "credits",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "grants",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Text",
+        "Int4",
+        "Int8",
+        "TextArray",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "61906a0ebb46ae613db8222c4d0ad1073f1867ebafc06b68a26a27b3626cf59f"
+}
