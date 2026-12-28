@@ -1,0 +1,83 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with recursive s as (\n    select s.id, s.user_id, s.expires_at, s.revoked_at, s.needs_refresh, d.device_uid, u.active\n    from sessions s join devices d on d.id = s.device_id join users u on u.id = s.user_id\n    where s.id = $1 and s.user_id = $2\n), r as (\n    select ur.id, ur.tenant_id as home_id, coalesce($8::bigint, ur.tenant_id) as tenant_id, ur.scope,\n           ur.department_id, ur.designation_id, ro.seniority\n    from user_roles ur join s on s.user_id = ur.user_id join roles ro on ro.id = ur.role_id\n    where ur.active and ($4::bigint is null or ur.id = $4)\n    order by ur.id limit 1\n), mine as (\n    -- The user's roles in this tenant (only the acting one when named).\n    select ur.id, ur.role_id from r\n    join user_roles ur on ur.user_id = $2 and ur.tenant_id = r.home_id and ur.active\n        and ($4::bigint is null or ur.id = $4)\n), held as (\n    -- Role permissions less those taken from the assignment, plus those added to it, plus live plan grants.\n    select p.name from mine join role_permissions rp on rp.role_id = mine.role_id\n    join permissions p on p.id = rp.permission_id\n    where not exists (select 1 from user_role_permissions o\n        where o.user_role_id = mine.id and o.permission_id = p.id and not o.allowed)\n    union\n    select p.name from mine join user_role_permissions o on o.user_role_id = mine.id and o.allowed\n    join permissions p on p.id = o.permission_id\n    union\n    -- A plan can never hand out platform-wide rights.\n    select g.permission from r\n    join permission_grants g on g.user_id = $2 and g.tenant_id = r.tenant_id\n    where g.expires_at > now() and g.permission not like 'platform.%'\n), tree as (\n    select r.tenant_id as id from r\n    union\n    select t.id from tenants t join tree on t.parent_id = tree.id join r on r.scope = 'tree'\n), v as (\n    select case\n        when s.id is null or s.revoked_at is not null or not s.active then 'invalid'\n        when s.expires_at <= now() then 'expired'\n        when s.device_uid <> $3 then 'device_mismatch'\n        when r.tenant_id is null then 'role_not_owned'\n        when exists (select 1 from unnest($5::text[]) need where need not in (select name from held)) then 'denied'\n        else 'ok'\n    end as reason\n    from (select 1) one left join s on true left join r on true\n), logged as (\n    insert into user_activity (user_id, tenant_id, endpoint, allowed)\n    select s.user_id, r.tenant_id, $6, v.reason = 'ok' from s cross join v left join r on true where $6::text is not null\n), renewed as (\n    update sessions set expires_at = now() + interval '30 days'\n    where id = $1 and $7 and (select reason from v) = 'ok'\n)\nselect v.reason as \"reason!\", r.tenant_id as \"tenant_id?\", r.id as \"role_id?\", r.scope as \"scope?\",\n       coalesce(s.needs_refresh, false) as \"needs_refresh!\", r.seniority as \"seniority?\",\n       r.department_id as \"department_id?\", r.designation_id as \"designation_id?\",\n       array(select name from held) as \"permissions!: Vec<String>\",\n       array(select id from tree where id is not null) as \"tenant_ids!: Vec<i64>\"\nfrom v left join r on true left join s on true\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reason!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "role_id?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "scope?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "needs_refresh!",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "seniority?",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "department_id?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "designation_id?",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "permissions!: Vec<String>",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 9,
+        "name": "tenant_ids!: Vec<i64>",
+        "type_info": "Int8Array"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Text",
+        "Int8",
+        "TextArray",
+        "Text",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      true,
+      true,
+      true,
+      null,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "f517a5ef93a86d9117dcc9d50fa77ef6120241dbc2c8843878822f2f05b32234"
+}
