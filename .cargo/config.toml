@@ -1,0 +1,7 @@
+# Without this the dev build can fail on macOS while stripping.
+[profile.dev]
+strip = "none"
+
+# Stay on dependency versions this toolchain can build (socketioxide 0.18.3 on rustc 1.89).
+[resolver]
+incompatible-rust-versions = "fallback"
