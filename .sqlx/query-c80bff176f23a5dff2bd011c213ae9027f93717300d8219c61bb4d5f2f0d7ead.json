@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into record_attachments (tenant_id, record_table, record_id, attachment_id, created_by)\nselect $1, $2, $3, id, $5 from attachments where tenant_id = $1 and id = $4 and status = 'uploaded' and (owner_id = $5 or $6)\nreturning id, record_table as table_name, record_id, attachment_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "table_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "record_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "attachment_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c80bff176f23a5dff2bd011c213ae9027f93717300d8219c61bb4d5f2f0d7ead"
+}
