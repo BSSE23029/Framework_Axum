@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- Counted before the password is checked, so parallel guesses cannot slip through.\ninsert into login_attempts as a (email, attempts, locked_until)\nvalues (lower($1), 1, now() + interval '15 minutes')\non conflict (email) do update set\n    attempts = case when a.locked_until <= now() then 1 else a.attempts + 1 end,\n    locked_until = case when a.locked_until <= now() or a.attempts < 5\n        then now() + interval '15 minutes' else a.locked_until end\nreturning attempts\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attempts",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6619564bed39c9ff18a22ef27ad50abce1353663705c8ac80671adf4bb8fe8e5"
+}
