@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into payment_refs (reference, tenant_id, user_id, gateway, gateway_ref)\nvalues ($1, $2, $3, $4, $5) on conflict do nothing\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "77a99e3daf46e2c98e56ef5e4f3001e558c5fd54831d9a666bb8664cdec9c26d"
+}
