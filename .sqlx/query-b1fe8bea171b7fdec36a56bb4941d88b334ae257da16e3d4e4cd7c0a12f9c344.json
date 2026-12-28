@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into gateway_customers (tenant_id, user_id, gateway, customer_ref) values ($1, $2, 'stripe', $3)\non conflict do nothing\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b1fe8bea171b7fdec36a56bb4941d88b334ae257da16e3d4e4cd7c0a12f9c344"
+}

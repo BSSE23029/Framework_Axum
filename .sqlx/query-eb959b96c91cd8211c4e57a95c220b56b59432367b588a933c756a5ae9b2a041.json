@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update payment_methods m\nset verified = true,\n    is_default = m.is_default or not exists (\n        select 1 from payment_methods d\n        where d.tenant_id = m.tenant_id and d.user_id = m.user_id and d.id <> m.id and d.is_default and d.active)\nwhere m.tenant_id = $1 and m.user_id = $2 and m.id = $3\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eb959b96c91cd8211c4e57a95c220b56b59432367b588a933c756a5ae9b2a041"
+}

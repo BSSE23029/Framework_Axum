@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update payment_method_otps set attempts = attempts + 1 where id = $1\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c1c5ab54d7bde6c48c7f37be76849b0e75899567139b8c09b908e89ff84b5b1c"
+}

@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set plan_id = $3, next_plan_id = null where tenant_id = $1 and id = $2\nreturning expires_at\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "02b5ea1a374ac9c199aeacde8fb7c4e5dcb6525d66d8f814d21642dc1f49c125"
+}

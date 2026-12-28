@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into refunds (tenant_id, transaction_id, amount_cents, reason, refunded_by)\nvalues ($1, $2, $3, $4, $5) returning id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c0b274803b498da296671e20bc248d224a73c62295cf0b1f1d052f17d25354b2"
+}

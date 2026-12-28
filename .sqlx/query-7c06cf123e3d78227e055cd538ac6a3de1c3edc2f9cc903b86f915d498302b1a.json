@@ -1,0 +1,74 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.id, s.tenant_id, s.user_id, s.expires_at, coalesce(s.next_plan_id, s.plan_id) as \"plan_id!\",\n    p.price_cents, p.currency, m.id as method_id, m.customer_ref as \"customer!\", m.method_ref as \"card!\"\nfrom subscriptions s\njoin payment_plans p on p.id = coalesce(s.next_plan_id, s.plan_id) and p.tenant_id = s.tenant_id\njoin payment_methods m on m.id = s.method_id and m.tenant_id = s.tenant_id\nwhere s.status = 'active' and s.auto_renew and m.active and m.gateway = 'authorize_net'\n    and m.customer_ref is not null and m.method_ref is not null\n    and s.expires_at <= now() and s.expires_at > now() - interval '2 days'\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "plan_id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "currency",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "method_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "customer!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "card!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      null,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "7c06cf123e3d78227e055cd538ac6a3de1c3edc2f9cc903b86f915d498302b1a"
+}

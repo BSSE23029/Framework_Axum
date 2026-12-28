@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into renewals (tenant_id, subscription_id, period_end, reference) values ($1, $2, $3, $4)\non conflict (subscription_id, period_end) do update\n    set attempts = renewals.attempts + 1, reference = excluded.reference, state = 'charging'\n    where renewals.state = 'failed' and renewals.next_try_at <= now() and renewals.attempts < 3\nreturning attempts\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "attempts",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8c9b9670d8294d454c92d3a9cc68edba67245a1fdfb84f5a8f22c5f8c528485b"
+}

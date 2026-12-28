@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions s set expires_at = s.expires_at - make_interval(days => p.duration_days)\nfrom payment_plans p, payment_plans kept\nwhere s.tenant_id = $1 and s.id = $2 and p.tenant_id = $1 and p.id = $3\n    and kept.tenant_id = $1 and kept.id = s.plan_id\nreturning s.expires_at, kept.grants\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 1,
+        "name": "grants",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "fcdc7a644c00cf67b477620ee6b51c35fa8c5352bd4d8881bec546a473745efd"
+}

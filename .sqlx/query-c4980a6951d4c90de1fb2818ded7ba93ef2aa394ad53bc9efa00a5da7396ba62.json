@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.id as subscription_id, s.plan_id, v.key as \"service!\",\n    (v.value ->> 'count_cap')::bigint as count_cap,\n    coalesce((v.value ->> 'credits_per_use')::bigint, 0) as \"credits_per_use!\",\n    (select count(*) from service_usage u\n        -- The running period: whole plan durations stepped back from expires_at to before now.\n        where u.subscription_id = s.id and u.service = v.key and u.created_at >= s.expires_at\n            - make_interval(days => p.duration_days\n                * ceil(extract(epoch from s.expires_at - now()) / (p.duration_days * 86400.0))::int)) as \"used!\"\nfrom subscriptions s\njoin payment_plans p on p.id = s.plan_id and p.tenant_id = s.tenant_id\ncross join lateral jsonb_each(p.services) v\nwhere s.tenant_id = $1 and s.user_id = $2 and s.status = 'active' and s.expires_at > now()\norder by s.id desc, v.key\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "subscription_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "plan_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "service!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "count_cap",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "credits_per_use!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "used!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "c4980a6951d4c90de1fb2818ded7ba93ef2aa394ad53bc9efa00a5da7396ba62"
+}

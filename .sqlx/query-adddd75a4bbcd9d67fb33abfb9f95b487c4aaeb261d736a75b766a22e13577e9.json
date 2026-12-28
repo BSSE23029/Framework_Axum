@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select customer_ref as \"customer!\", method_ref as \"card!\" from payment_methods\nwhere tenant_id = $1 and user_id = $2 and id = $3 and gateway = 'stripe' and active and verified\n    and customer_ref is not null and method_ref is not null\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "customer!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "card!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true,
+      true
+    ]
+  },
+  "hash": "adddd75a4bbcd9d67fb33abfb9f95b487c4aaeb261d736a75b766a22e13577e9"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select email from users where id = $1\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "email",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "09f68a8ee2aa18e67d98285d6a006379f2f677452976becf880ce16e73fef48d"
+}

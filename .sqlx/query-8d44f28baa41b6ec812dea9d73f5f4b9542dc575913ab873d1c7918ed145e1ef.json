@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from gateway_subscriptions where id = $1 and gateway_ref is null\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8d44f28baa41b6ec812dea9d73f5f4b9542dc575913ab873d1c7918ed145e1ef"
+}

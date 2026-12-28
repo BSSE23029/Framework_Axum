@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update transactions set gateway_ref = $1, updated_at = now() where tenant_id = $2 and id = $3\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ccdfce064465b1ad514bf5c4a699bc2db299c996072b3381957c03825a30336c"
+}

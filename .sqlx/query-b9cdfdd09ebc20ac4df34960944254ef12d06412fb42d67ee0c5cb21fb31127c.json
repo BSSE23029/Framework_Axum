@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select t.user_id, t.plan_id, t.subscription_id, t.reference, t.gateway, t.status, t.amount_cents,\n    coalesce(t.payment_type, '') as \"payment_type!\",\n    (select coalesce(sum(r.amount_cents), 0)::bigint from refunds r\n        where r.transaction_id = t.id and r.status = 'succeeded') as \"refunded!\"\nfrom transactions t where t.tenant_id = $1 and t.id = $2 for update of t\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "plan_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "subscription_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "reference",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "gateway",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "payment_type!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "refunded!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "b9cdfdd09ebc20ac4df34960944254ef12d06412fb42d67ee0c5cb21fb31127c"
+}

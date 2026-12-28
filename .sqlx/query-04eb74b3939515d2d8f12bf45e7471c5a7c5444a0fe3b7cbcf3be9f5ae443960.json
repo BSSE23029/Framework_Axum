@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update refunds set status = $3 where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "04eb74b3939515d2d8f12bf45e7471c5a7c5444a0fe3b7cbcf3be9f5ae443960"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select tenant_id, user_id from payment_refs where reference = $1 and gateway = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tenant_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "b7892042ae56a393b41ebe2f9ceeba87a2d6ef2e74694b07e6d552328c95b4d9"
+}

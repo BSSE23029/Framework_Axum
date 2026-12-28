@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update payment_plans set stripe_product_id = $3, stripe_price_id = $4 where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "054dd2041708e886551e51b9781eb34cd1ec0fe1e40b1e8a1aa1e60dcc97ac2e"
+}

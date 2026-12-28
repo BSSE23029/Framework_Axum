@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select gateway_subscription_id from subscriptions\nwhere tenant_id = $1 and user_id = $2 and id = $3 and status = 'active'\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "gateway_subscription_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "8112091dd06c55a7e2c279a8055b1ee3a56d1cce5a97973a8be33ede04bb6aff"
+}

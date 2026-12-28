@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into credit_ledger (tenant_id, user_id, subscription_id, delta, reason)\nselect $1, $2, $3, -least(p.credits, b.balance), 'refund'\nfrom payment_plans p,\n    (select coalesce(sum(delta), 0)::bigint as balance from credit_ledger where tenant_id = $1 and user_id = $2) b\nwhere p.tenant_id = $1 and p.id = $4 and least(p.credits, b.balance) > 0\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "da9fe78958b348dec5108cfd8ff92ed632e53371aadee6ee45507609aa4772dc"
+}

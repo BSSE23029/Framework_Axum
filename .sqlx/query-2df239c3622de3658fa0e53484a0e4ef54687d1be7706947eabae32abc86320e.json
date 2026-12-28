@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into payment_method_otps (method_id, code_hash, expires_at) values ($1, $2, now() + interval '10 minutes')\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2df239c3622de3658fa0e53484a0e4ef54687d1be7706947eabae32abc86320e"
+}

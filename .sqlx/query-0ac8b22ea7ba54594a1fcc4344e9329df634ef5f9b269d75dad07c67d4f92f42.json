@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with renewed as (\n    insert into subscriptions (tenant_id, user_id, plan_id, status, starts_at, expires_at, gateway, gateway_subscription_id)\n    select $1, $2, p.id, $3, now(), $4, 'apple', $5\n    from payment_plans p where p.tenant_id = $1 and p.apple_product_id = $6\n    on conflict (tenant_id, gateway, gateway_subscription_id)\n    do update set status = excluded.status, expires_at = excluded.expires_at\n    returning id, plan_id\n)\nselect r.id as \"id!\", p.grants as \"grants!\" from renewed r join payment_plans p on p.id = r.plan_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "grants!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Timestamptz",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "0ac8b22ea7ba54594a1fcc4344e9329df634ef5f9b269d75dad07c67d4f92f42"
+}

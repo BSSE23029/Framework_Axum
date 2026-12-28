@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select price_cents, currency, recurring, stripe_price_id, grants from payment_plans\nwhere tenant_id = $1 and id = $2 and active\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "currency",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "recurring",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "stripe_price_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "grants",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "47cd9a827b2eee978536bd1b7809c270a78613ea4312adecc99ad66a8204d50e"
+}

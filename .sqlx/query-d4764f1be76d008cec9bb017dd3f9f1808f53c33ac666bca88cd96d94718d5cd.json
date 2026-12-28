@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update transactions set status = 'failed', updated_at = now()\nwhere tenant_id = $1 and reference = $2 and status = 'pending'\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d4764f1be76d008cec9bb017dd3f9f1808f53c33ac666bca88cd96d94718d5cd"
+}

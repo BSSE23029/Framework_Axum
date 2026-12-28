@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select price_cents, currency from payment_plans where tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "currency",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "3d175c5bf42d832dd8b00f3f2da0e64c34148dbd6987b318a67c4cbfcb1d00c6"
+}

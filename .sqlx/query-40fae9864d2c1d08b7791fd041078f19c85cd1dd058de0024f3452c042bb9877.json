@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id from payment_methods\nwhere tenant_id = $1 and user_id = $2 and gateway = $3 and method_ref = $4 and active\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "40fae9864d2c1d08b7791fd041078f19c85cd1dd058de0024f3452c042bb9877"
+}

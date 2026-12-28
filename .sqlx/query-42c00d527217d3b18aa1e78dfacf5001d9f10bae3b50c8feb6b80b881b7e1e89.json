@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update transactions set status = 'paid', subscription_id = $3, payment_id = coalesce($4, payment_id),\n    payment_type = coalesce($5, payment_type), updated_at = now()\nwhere tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "42c00d527217d3b18aa1e78dfacf5001d9f10bae3b50c8feb6b80b881b7e1e89"
+}

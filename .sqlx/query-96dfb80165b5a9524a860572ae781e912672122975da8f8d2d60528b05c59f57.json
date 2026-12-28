@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set\n    status = 'active', plan_id = $3, next_plan_id = null,\n    method_id = coalesce($6::bigint, method_id), auto_renew = auto_renew or $6::bigint is not null,\n    expires_at = greatest(expires_at, coalesce($4, greatest(expires_at, now()) + make_interval(days => $5)))\nwhere tenant_id = $1 and id = $2\nreturning expires_at\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Timestamptz",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "96dfb80165b5a9524a860572ae781e912672122975da8f8d2d60528b05c59f57"
+}
