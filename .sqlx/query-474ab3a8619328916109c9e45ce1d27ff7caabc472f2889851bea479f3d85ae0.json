@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update device_otp set failures = failures + 1, code_hash = case when failures + 1 >= max_attempts then null else code_hash end where id = $1\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "474ab3a8619328916109c9e45ce1d27ff7caabc472f2889851bea479f3d85ae0"
+}

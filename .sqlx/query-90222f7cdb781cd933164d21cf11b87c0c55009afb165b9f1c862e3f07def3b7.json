@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into trusted_devices (device_id) select id from devices where user_id = $1 and device_uid = $2\non conflict (device_id) do nothing\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "90222f7cdb781cd933164d21cf11b87c0c55009afb165b9f1c862e3f07def3b7"
+}
