@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update sessions set needs_refresh = true where revoked_at is null and user_id = any($1)\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "11de9266ca50dec90ad6a5d4114fa9970eea78bcf5632c648c448619183f6f34"
+}
