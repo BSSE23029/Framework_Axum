@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set status = 'cancelled', auto_renew = false, expires_at = least(expires_at, now())\nwhere tenant_id = $1 and id = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5125b677d6583bb90a15e725361b3e1dc04d203155fd504641dfcb2b5cc71b55"
+}
