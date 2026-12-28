@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update roles set name = coalesce($2, name), seniority = coalesce($3, seniority), attributes = coalesce($4, attributes)\nwhere id = $1\nreturning id, name, seniority, attributes\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "seniority",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "attributes",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int4",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "c63c6a8c799808ac45230655868639329cf458aa716e3a5676583efc579d7c19"
+}
