@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select channel, enabled from notification_preferences where tenant_id = $1 and user_id = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "channel",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "enabled",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "def27813506dea2156b4394313491813e7f60c4f0d624bb0b33ec1d46c063eb1"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- A phone shared between accounts keeps one token: it moves to whoever registered it last.\nwith mine as (select device_id from sessions where id = $1)\nupdate devices d set push_token = case when d.id = mine.device_id then $2 end\nfrom mine\nwhere d.id = mine.device_id or d.push_token = $2\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1e79c9e30195d6f847b56f7770097560074d34f529ba2aca28c71416a1f23a4e"
+}

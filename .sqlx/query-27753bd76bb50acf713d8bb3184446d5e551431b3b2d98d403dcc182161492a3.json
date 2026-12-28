@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "-- A signed-out or expired device gets nothing.\nselect distinct d.push_token as \"push_token!\" from devices d\nwhere d.user_id = $1 and d.push_token is not null\n  and exists (select 1 from sessions s where s.device_id = d.id and s.revoked_at is null and s.expires_at > now())\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "push_token!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "27753bd76bb50acf713d8bb3184446d5e551431b3b2d98d403dcc182161492a3"
+}

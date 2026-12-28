@@ -1,0 +1,1 @@
+insert into notification_preferences (tenant_id, user_id, channel, enabled) values ($1, $2, $3, $4) on conflict (tenant_id, user_id, channel) do update set enabled = excluded.enabled returning channel, enabled
