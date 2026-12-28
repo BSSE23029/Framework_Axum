@@ -1,0 +1,1 @@
+select count(*) as "n!" from device_otp o join devices d on d.id = o.device_id where o.user_id = $1 and o.created_at > now() - interval '1 hour' and not exists (select 1 from trusted_devices t where t.device_id = d.id)
