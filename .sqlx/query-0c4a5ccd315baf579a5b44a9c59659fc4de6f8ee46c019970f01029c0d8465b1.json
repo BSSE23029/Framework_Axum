@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select p.group_name as \"value!\", coalesce(t.body, p.group_name) as \"label!\" from permissions p\nleft join translations t on t.tenant_id = $1 and t.entity = 'permission_groups' and t.key = p.group_name and t.field = 'name' and t.language = $2\ngroup by p.group_name, t.body order by 2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "value!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "label!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "0c4a5ccd315baf579a5b44a9c59659fc4de6f8ee46c019970f01029c0d8465b1"
+}
