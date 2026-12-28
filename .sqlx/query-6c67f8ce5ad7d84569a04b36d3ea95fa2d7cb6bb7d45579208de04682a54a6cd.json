@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with d as (\n    update devices set push_token = null where id = $1 and user_id = $2 returning id\n), untrusted as (\n    delete from trusted_devices where device_id in (select id from d)\n), ended as (\n    update sessions set revoked_at = now() where device_id in (select id from d) and revoked_at is null\n)\nselect id from d\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "6c67f8ce5ad7d84569a04b36d3ea95fa2d7cb6bb7d45579208de04682a54a6cd"
+}
