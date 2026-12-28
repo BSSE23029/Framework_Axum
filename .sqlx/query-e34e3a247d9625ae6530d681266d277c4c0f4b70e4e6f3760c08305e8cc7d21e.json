@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update devices set push_token = null where push_token = $1\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e34e3a247d9625ae6530d681266d277c4c0f4b70e4e6f3760c08305e8cc7d21e"
+}
