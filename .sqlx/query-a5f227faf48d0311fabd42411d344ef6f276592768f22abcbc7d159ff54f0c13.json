@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select distinct p.name\nfrom user_roles ur\njoin role_permissions rp on rp.role_id = ur.role_id\njoin permissions p on p.id = rp.permission_id\nwhere ur.user_id = $1 and ur.tenant_id = $2 and ur.active\norder by p.name\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a5f227faf48d0311fabd42411d344ef6f276592768f22abcbc7d159ff54f0c13"
+}
