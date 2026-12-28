@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update sessions set refresh_hash = $2, expires_at = now() + interval '30 days', needs_refresh = false\nwhere refresh_hash = $1 and revoked_at is null and expires_at > now()\nreturning id, user_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "5291cd99a638715fdd9b31d2113480fbca30864d1e532ae85be0548bc7c89439"
+}
