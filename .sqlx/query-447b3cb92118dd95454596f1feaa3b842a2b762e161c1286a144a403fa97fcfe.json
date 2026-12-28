@@ -1,0 +1,57 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update users set\n    email = coalesce(lower($2), email),\n    full_name = coalesce($3, full_name),\n    phone = coalesce($4, phone),\n    language = coalesce($5, language),\n    active = coalesce($6, active)\nwhere id = $1\nreturning id, email, phone, full_name, language, active\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "full_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "language",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "447b3cb92118dd95454596f1feaa3b842a2b762e161c1286a144a403fa97fcfe"
+}
