@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into credit_ledger (tenant_id, user_id, delta, reason)\nselect $1, $2, -$3::bigint, 'consume'\nwhere (select coalesce(sum(delta), 0) from credit_ledger where tenant_id = $1 and user_id = $2) >= $3::bigint\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b569108fc59187fdf18ca8c8b3c4ade01902ae129c9afcaf8584d7bf64e01e4c"
+}
