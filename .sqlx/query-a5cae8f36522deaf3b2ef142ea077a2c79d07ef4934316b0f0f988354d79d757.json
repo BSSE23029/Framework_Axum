@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into template_themes (tenant_id, name, accent_color, header_html, footer_html) values ($1, $2, $3, $4, $5) returning id, name, accent_color, header_html, footer_html\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "accent_color",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "header_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "footer_html",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a5cae8f36522deaf3b2ef142ea077a2c79d07ef4934316b0f0f988354d79d757"
+}
