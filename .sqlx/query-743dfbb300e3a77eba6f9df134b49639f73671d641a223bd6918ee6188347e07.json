@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into ops_alert_throttle (kind, sent_at) values ($1, now())\non conflict (kind) do update set sent_at = now()\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "743dfbb300e3a77eba6f9df134b49639f73671d641a223bd6918ee6188347e07"
+}
