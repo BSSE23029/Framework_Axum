@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into notification_preferences (tenant_id, user_id, channel, enabled) values ($1, $2, $3, $4) on conflict (tenant_id, user_id, channel) do update set enabled = excluded.enabled returning channel, enabled\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "channel",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "enabled",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4e930c2ef344d806af62ae26e15feca39ce6ee822cf855a8a43223287f033442"
+}
