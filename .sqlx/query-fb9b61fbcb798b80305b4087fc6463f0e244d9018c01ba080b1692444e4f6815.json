@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id from subscriptions\nwhere tenant_id = $1 and user_id = $2 and plan_id = $3 and gateway = $4 and status = 'active' and expires_at > now()\n    and coalesce(gateway_subscription_id, '') not like 'sub!_%' escape '!'\norder by id desc limit 1 for update\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fb9b61fbcb798b80305b4087fc6463f0e244d9018c01ba080b1692444e4f6815"
+}
