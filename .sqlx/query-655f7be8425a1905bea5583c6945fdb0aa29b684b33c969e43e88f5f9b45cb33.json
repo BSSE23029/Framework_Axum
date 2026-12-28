@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into designations (tenant_id, name, senior_id, attributes)\nselect $1::bigint, $2::text, $3::bigint, $4::jsonb\nwhere $3::bigint is null or exists (select 1 from designations where id = $3 and tenant_id = $1)\nreturning id, name, senior_id, attributes\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "senior_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "attributes",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "655f7be8425a1905bea5583c6945fdb0aa29b684b33c969e43e88f5f9b45cb33"
+}
