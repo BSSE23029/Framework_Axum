@@ -1,0 +1,1 @@
+select id, name, description, channel_id, theme_id, subject, body_html, body_text, sender_name, published_subject, published_html, published_text, published_at, updated_at from email_templates where tenant_id = $1 and id = $2

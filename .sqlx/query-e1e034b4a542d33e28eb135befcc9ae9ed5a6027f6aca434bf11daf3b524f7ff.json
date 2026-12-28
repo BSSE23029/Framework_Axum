@@ -1,0 +1,51 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update template_themes set name = $3, accent_color = $4, header_html = $5, footer_html = $6 where tenant_id = $1 and id = $2 returning id, name, accent_color, header_html, footer_html\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "accent_color",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "header_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "footer_html",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "e1e034b4a542d33e28eb135befcc9ae9ed5a6027f6aca434bf11daf3b524f7ff"
+}

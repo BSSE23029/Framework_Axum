@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update template_channels set active = $3, theme_id = $4 where tenant_id = $1 and id = $2 returning id, name, active, theme_id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "theme_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Bool",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "2060dd1498878c9fc4702b429a6788b3cdd3ac30113f83ad11b7b8689bdbf419"
+}

@@ -1,0 +1,77 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select t.sender_name, t.published_sender_name, t.subject, t.body_html, t.body_text, t.published_subject, t.published_html, t.published_text,\n       coalesce(t.theme_id, c.theme_id) as theme_id, coalesce(c.active, true) as channel_active\nfrom email_templates t\nleft join template_channels c on c.id = t.channel_id\nwhere t.tenant_id = $1 and t.id = $2\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "sender_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "published_sender_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "subject",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "body_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "body_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "published_subject",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "published_html",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "published_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "theme_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "channel_active",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "5205223b6d0e4f175f660a92f955b025bff18285b0685d36f39dc049960a0654"
+}
