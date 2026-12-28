@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update sessions set needs_refresh = true where revoked_at is null and user_id in (\n    select ur.user_id from user_roles ur join role_permissions rp on rp.role_id = ur.role_id\n    where ur.active and rp.permission_id = $1\n    union\n    select ur.user_id from user_roles ur join user_role_permissions o on o.user_role_id = ur.id\n    where ur.active and o.permission_id = $1)\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c5849e59769bc0d731d99a69f380560272b202162284b749e43269ee1d3bd368"
+}
