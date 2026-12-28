@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update transactions set inquired_at = now()\nwhere tenant_id = $1 and id = $2 and status = 'pending' and gateway = 'jazzcash'\n    and (inquired_at is null or inquired_at < now() - interval '60 seconds')\nreturning reference, created_at\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "reference",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "1954699bc1203364b4a332c9b3bdd76f164d0f72a0a5dccd1432e9ace082c934"
+}
