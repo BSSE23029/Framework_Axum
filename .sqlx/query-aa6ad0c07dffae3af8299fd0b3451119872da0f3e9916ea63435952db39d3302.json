@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id as plan_id, name, price_cents, currency, recurring, stripe_product_id, stripe_price_id\nfrom payment_plans where tenant_id = $1 and active order by id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "plan_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "currency",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "recurring",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "stripe_product_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "stripe_price_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "aa6ad0c07dffae3af8299fd0b3451119872da0f3e9916ea63435952db39d3302"
+}
