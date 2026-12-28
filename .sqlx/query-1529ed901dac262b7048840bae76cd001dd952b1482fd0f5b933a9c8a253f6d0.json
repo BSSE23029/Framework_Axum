@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into trusted_devices (device_id) values ($1) on conflict do nothing\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1529ed901dac262b7048840bae76cd001dd952b1482fd0f5b933a9c8a253f6d0"
+}
