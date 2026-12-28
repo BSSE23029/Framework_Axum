@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set auto_renew = false, next_plan_id = null\nwhere tenant_id = $1 and user_id = $2 and id = $3 and status = 'active'\nreturning id, plan_id, status, starts_at, expires_at, auto_renew\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "plan_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "starts_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "expires_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "auto_renew",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "30566136b4002d2cd90cc957fb93f06ae3e35506ef37121d838fd137aaa5ae40"
+}
