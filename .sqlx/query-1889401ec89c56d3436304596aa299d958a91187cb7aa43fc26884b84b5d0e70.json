@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from attachments where tenant_id = $1 and id = $2 and (owner_id = $3 or $4) returning id, storage, object_key\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "storage",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "object_key",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1889401ec89c56d3436304596aa299d958a91187cb7aa43fc26884b84b5d0e70"
+}
