@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with u as (update users set password_hash = $2 where id = $1 returning id)\nupdate sessions set revoked_at = now() where user_id in (select id from u) and revoked_at is null\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b58825b98ab3ce84e5b44880ca5d5ebe3938ad276c16b9bb9e07f5a55951ab55"
+}
