@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into devices (user_id, device_uid, platform) values ($1, $2, $3) on conflict (user_id, device_uid) do update set platform = excluded.platform returning id\n",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ec9dbdb802ae0181594ecc9a1c3f671b6c66eedf6a3bf4a326754d221dca13d4"
+}
