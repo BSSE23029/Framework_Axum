@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with ended as (\n    delete from permission_grants where tenant_id = $1 and subscription_id = $2 returning user_id\n)\nupdate sessions set needs_refresh = true\nwhere revoked_at is null and user_id in (select user_id from ended)\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fdfc673b7a3593a7b51c18afe3dc7707ac738f2bc1a240cbcd281d6edea6f6dc"
+}
