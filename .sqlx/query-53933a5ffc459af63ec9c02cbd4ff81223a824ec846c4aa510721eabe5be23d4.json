@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into user_role_permissions (user_role_id, permission_id, allowed)\nselect $1, id, $3 from permissions where id = any($2)\non conflict (user_role_id, permission_id) do update set allowed = excluded.allowed\n",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8Array",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "53933a5ffc459af63ec9c02cbd4ff81223a824ec846c4aa510721eabe5be23d4"
+}
